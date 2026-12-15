@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>علم الصرف — عنوان الظرف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2a37;--mut:#5b6675;--line:#e3dfd3;--matn:#fff7df;--ex:#e8f6ee}
+@media(prefers-color-scheme:dark){:root{--bg:#14181f;--card:#1d232d;--ink:#eceff4;--mut:#9aa6b5;--line:#2e3744;--matn:#2b2716;--ex:#16291f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;line-height:1.9}
+header{padding:32px 20px 20px;text-align:center}
+h1{font-family:Amiri,serif;font-size:2.2rem;margin:0}
+header p{color:var(--mut);margin:6px 0 0}
+main{max-width:980px;margin:auto;padding:0 16px 60px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:16px auto;max-width:420px}
+.bar i{display:block;height:100%;background:#2a9d8f;width:0;transition:width .4s}
+h2.lv{margin:28px 0 10px;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+h2.lv span{background:var(--ink);color:var(--bg);border-radius:20px;padding:0 14px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.c{background:var(--card);border:2px solid var(--c);border-radius:18px 4px 18px 4px;padding:16px;cursor:pointer;text-align:right;font:inherit;color:inherit;position:relative}
+.c:hover,.c:focus-visible{transform:translateY(-3px);outline:3px solid var(--c);outline-offset:2px}
+.n{width:44px;height:44px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.c h3{margin:10px 0 4px;font-size:1.1rem}.c small{color:var(--mut)}
+.done{position:absolute;top:10px;left:12px;font-size:1.2rem}
+.back{background:none;border:2px solid var(--line);border-radius:10px;padding:6px 14px;font:inherit;color:inherit;cursor:pointer;margin:12px 0}
+.hd{display:flex;align-items:center;gap:14px;background:var(--c);color:#fff;border-radius:20px;padding:16px 20px}
+.hd .n{background:#fff;color:var(--c)}.hd h2{margin:0;font-size:1.5rem}
+.box{border-radius:14px;padding:14px 18px;margin:16px 0;border:2px dashed var(--c)}
+.matn{background:var(--matn);font-family:Amiri,serif;font-size:1.2rem}
+.matn b,.ex b{font-family:Tajawal;font-size:.9rem;color:var(--c)}
+.ex{background:var(--ex);border-style:solid}
+.pt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.pt .k{flex:none;width:32px;height:32px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-weight:700}
+.pt h4{margin:0}.pt p{margin:2px 0 0;color:var(--mut)}
+svg{width:100%;max-height:360px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+svg text{font-family:Tajawal;fill:var(--ink)}
+details{background:var(--card);border:2px solid var(--c);border-radius:14px;padding:10px 16px;margin:16px 0}
+summary{cursor:pointer;font-weight:700}
+.full h4{margin:1.2em 0 0;color:var(--c)}.full p{margin:.5em 0}.full h3{margin:1.4em 0 0;background:var(--c);color:#fff;border-radius:10px;padding:2px 14px;font-size:1.05rem}
+.tree{background:var(--card);border:2px solid var(--c);border-radius:16px;padding:14px}
+.root{background:var(--c);color:#fff;border-radius:30px;padding:6px 18px;display:inline-block;font-weight:800}
+.tree ul{list-style:none;margin:8px 22px 0 0;padding:0 18px 0 0;border-right:3px solid var(--c)}
+.tree li{margin:10px 0;position:relative}.tree li::before{content:"";position:absolute;right:-18px;top:16px;width:16px;border-top:3px solid var(--c)}
+.tree .k{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:.85rem;margin-left:8px}
+.tree li div{color:var(--mut);margin-right:34px;font-size:.95rem}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0}
+.q.ok{border-color:#2a9d8f}.q.no{border-color:#e63946}
+.o{font:inherit;color:inherit;background:none;border:2px solid var(--c);border-radius:20px;padding:4px 14px;margin:4px 0 4px 8px;cursor:pointer}
+.q input{font:inherit;padding:4px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fb{margin-top:6px;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.btn{background:var(--c);color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>علم الصرف</h1>
+<p>خلاصة دروس كتاب «عنوان الظرف» — اضغط على أي باب لتفتحه</p>
+<div class="bar" aria-label="التقدم"><i id="pg"></i></div>
+<p id="pt"></p>
+</header>
+<main id="app"></main>
+<script src="texts.js"></script>
+<script src="quiz.js"></script>
+<script>
+const L=["الدرس الأول: التعريف والفوائد","الدرس الثاني: الميزان والأبنية"];
+const D=[
+{l:0,c:"#e76f51",t:"تعريف الصرف",s:"لغةً واصطلاحاً",
+m:"الصرف في اللغة: التحويل والتغيير. واصطلاحاً: تحويل الأصل الواحد وهو المصدر إلى صيغ مختلفة لمعان مقصودة لا تحصل إلا بها.",
+p:[["التسمية","اسمه «علم التصريف» عند القدماء وهو أدق من «الصرف»، وكان ممزوجاً بالنحو كما في ألفية ابن مالك."],
+["المعنى اللغوي","كتصريف الرياح وصرف الدنانير: تغيير وتحويل."],
+["الأصل الواحد","المصدر عند البصريين، والفعل عند الكوفيين."],
+["المعاني المقصودة","الفاعلية والمفعولية والتشارك: «يوم التناد» صيغة تفيد تبادل النداء."],
+["الغاية","ضوابط اشتقاق اسم الفاعل والمصدر والتصغير والتثنية والمرة والهيئة (قتلة، ذبحة)."]],
+mp:["تعريف الصرف",["لغةً: التحويل","اصطلاحاً","الأصل: المصدر","صيغ مختلفة","معانٍ مقصودة"]],
+x:"المورفولوجيا (Morphology) في اللسانيات الحديثة هي المقابل لعلم الصرف؛ والجذر الثلاثي في العربية يشبه «المورفيم الجذري» الذي تُولَّد منه عشرات الكلمات.",
+q:"لماذا كان «التصريف» أدق من «الصرف»؟"},
+{l:0,c:"#2a9d8f",t:"موضوع الصرف",s:"الأسماء المتمكنة والأفعال المتصرفة",
+m:"موضوع علم الصرف: الأسماء المتمكنة، والأفعال المتصرفة.",
+p:[["الأسماء المتمكنة","هي المعربة القابلة للتغيير. تخرج المبنيات: الذي، التي، اللذان."],
+["الأفعال المتصرفة","ما يتحول إلى ماضٍ ومضارع وأمر. يخرج الجامد: ليس، عسى."],
+["الحروف","كلها مبنية ثابتة فلا مدخل لها في الصرف."],
+["العلة","الصرف تغيير في الصيغة، وما لا يقبل التغيير لا يدخل فيه."],
+["معنى «الأبنية»","في عنوان «معاني الأبنية» تعني الصيغ، لا ما يقابل الإعراب."]],
+mp:["موضوع الصرف",["أسماء معربة","أفعال متصرفة","يخرج: المبني","يخرج: الجامد","يخرج: الحروف"]],
+x:"قاعدة سريعة: إن قبلت الكلمة الاشتقاق والتحويل فهي في الصرف، وإلا فخارجه.",
+q:"لماذا لا يبحث الصرف في «عسى»؟"},
+{l:0,c:"#e9c46a",t:"فوائد علم الصرف",s:"خمس فوائد",
+m:"العصمة عن الخطأ في ضبط الكلمات. معرفة الأصل والزائد. فهم المعنى بإرجاع الكلمة لأصلها. الرد على الشبهات. معرفة المطرد والنادر والشاذ.",
+p:[["العصمة من الخطأ","أكرم يُكرِم بضم الياء، وغفل يَغفِل بفتحها."],
+["الأصل والزائد","طريقة اشتقاق اسم الفاعل تختلف بين المجرد والمزيد."],
+["الإرجاع للأصل","«يخصمون» على وزن يفتعلون، و«يهدّي» فيها زيادة لها معنى."],
+["الرد على الشبهات","«ظلّام» تأتي للنسبة لا للمبالغة، و«أقاتل» مفاعلة بمعنى دفع القتال بمثله."],
+["المطرد والشاذ","شرط فصاحة الكلمة ألا تكون شاذة."]],
+mp:["فوائد الصرف",["ضبط الكلمات","الأصل والزائد","الرجوع للأصل","الرد على الشبهات","المطرد والشاذ"]],
+x:"للتوسع: كتاب «معاني الأبنية العربية» للدكتور فاضل السامرائي.",
+q:"كيف يحل الصرف إشكال «وما ربك بظلام للعبيد»؟"},
+{l:0,c:"#264653",t:"الفرق بين النحو والصرف",s:"التركيب أم البنية",
+m:"النحو يدرس الكلمة من حيث الإعراب والبناء الموضوعة في جملة. والصرف يدرس الكلمة من حيث البنية دون احتياج إلى تركيب.",
+p:[["النحو","ينظر في آخر الكلمة داخل الجملة، ولا يدرس كلمة مفردة."],
+["الصرف","ينظر في بنية الكلمة ولو لم توضع في جملة، كوزن «تفعّل»."],
+["مثال «يتحنث»","الأصل في «تفعّل» الدخول في الشيء، لكن التحنث هنا بمعنى التعبد، فخرج عن الصيغة."]],
+mp:["النحو والصرف",["النحو: التركيب","النحو: آخر الكلمة","الصرف: البنية","الصرف: كلمة مفردة"]],
+x:"الجدول: النحو = الجملة + الإعراب. الصرف = الكلمة + الصيغة.",
+q:"هل يدرس الصرف كلمة وحدها؟ ولماذا؟"},
+{l:0,c:"#8e5ea2",t:"تعريف الكتاب للصرف",s:"قواعد يعرف بها أحوال أبنية الكلم",
+m:"الصرف: قواعد يعرف بها أحوال أبنية الكلم غير الإعراب، كالتثنية والجمع والتصغير والنسب والإعلال. ويدخل في الاسم المتمكن والفعل المتصرف دون الحرف وشبهه. الأبنية: هي الصيغ بهيئاتها.",
+p:[["غير الإعراب","الأولى أن يقال: غير الإعراب والبناء."],
+["أمثلة الأحوال","التثنية، الجمع، التصغير، النسب، الإعلال، الإبدال، الإدغام، الإمالة."],
+["الحرف وشبهه","شبه الحرف هو الاسم المبني لأنه شابه الحرف."],
+["الأبنية","فعلة للمرة أو الهيئة، وفاعل لمن قام به، ومفعول لمن وقع عليه."]],
+mp:["تعريف الكتاب",["قواعد","أحوال الأبنية","غير الإعراب","يدخل: متمكن ومتصرف","يخرج: الحرف وشبهه"]],
+x:"الكتاب: «عنوان الظرف» لهارون عبد الرزاق، وحفيده المحقق عبد السلام هارون.",
+q:"ما شبه الحرف الذي يخرج من الصرف؟"},
+{l:1,c:"#e76f51",t:"الميزان الصرفي",s:"الفاء والعين واللام",
+m:"حروف الميزان: الفاء والعين واللام. الحرف المقابل للفاء فاء الكلمة، والعين عين الكلمة، واللام لام الكلمة. نلتزم شكل الميزان بنفس الحركات والسكنات.",
+p:[["الوزن","كتب على وزن فَعَل، ويكتب يَفعِل، وكاتب فاعل."],
+["سبب اختيارها","تمثل المخارج (شفتان، وسط، آخر الحلق)، والثلاثي هو الأكثر، و«فعل» تدل على الحدث."],
+["الفرق عن العروض","الصرفي: فتحة بفتحة وضمة بضمة. العروضي: حركة بحركة مطلقاً."],
+["الرباعي والخماسي","تزاد لام في الرباعي (فَعْلَل) ولامان في الخماسي (فَعْلَلِل)."]],
+mp:["الميزان الصرفي",["ف: فاء الكلمة","ع: عين الكلمة","ل: لام الكلمة","مثل الحركات","لام للرباعي"]],
+x:"جرّب: زن كلمات من كتابك اليومي، وسجل أوزانها في دفتر صغير.",
+q:"ما الفرق بين الميزان الصرفي والعروضي؟"},
+{l:1,c:"#2a9d8f",t:"وزن الزائد",s:"التضعيف وسألتمونيها والإلحاق",
+m:"الزائد بتكرار حرف نزنه بتكرار ما يقابله في الميزان. الزائد بحرف من سألتمونيها نقابل الأصول بالأصول ويوضع الزائد بلفظه. والزائد يعبر عنه بلفظه إلا تاء الافتعال فبالتاء.",
+p:[["التضعيف","قدّم على وزن فعّل (تكرار العين)."],
+["سألتمونيها","انكسر على وزن انفعل: الأصول بالأصول والزائد بلفظه."],
+["تاء الافتعال","اصطبر على وزن افتعل: الطاء المبدلة توزن تاء."],
+["الإلحاق","جعل كلمة على مثال أخرى لتتصرف تصرفها: جلبب بجعفر، وكوثر بجعفر. وهو فعل العرب لا الصرفي."],
+["أقسام الزائد","زائد لمعنى (استغفر: طلب)، وزائد للإلحاق لا معنى له."]],
+mp:["وزن الزائد",["تضعيف","سألتمونيها","تاء الافتعال","الإلحاق","زائد لمعنى"]],
+x:"حروف الزيادة العشرة: سألتمونيها. وجمعها التلمساني في «إتحاف السادة بجوامع حروف الزيادة».",
+q:"لماذا تُوزن الطاء في اصطبر تاءً؟"},
+{l:1,c:"#e9c46a",t:"أبنية الاسم المجرد",s:"ثلاثي ورباعي وخماسي",
+m:"أبنية الاسم الأصلية ثلاثية ورباعية وخماسية. وللثلاثي المجرد عشرة أبنية، وللرباعي ستة، وللخماسي أربعة.",
+p:[["الثلاثي: عشرة","فَعْل (شمس)، فَعَل (قمر)، فَعِل (كتف)، فَعُل (رجل)، فِعْل (حمل)، فِعَل (عنب)، فِعِل (إبل)، فُعْل (قفل)، فُعَل (رطب)، فُعُل (عنق)."],
+["لماذا عشرة؟","القسمة العقلية اثنا عشر: أحدهما قليل (فُعِل) وآخر مهمل (فِعُل)."],
+["الرباعي: ستة","جعفر، قرمز، درهم، برقع، قمطر، جخدب."],
+["الخماسي: أربعة","فرزدق، قذعمل، قرشب، قهبلس."],
+["قلّة الشاذ","كلما زاد الحرف قل العدد، والمتون لا تذكر الشاذ."]],
+mp:["أبنية الاسم",["ثلاثي: 10","رباعي: 6","خماسي: 4","قسمة عقلية: 12","قليل ومهمل"]],
+x:"نصيحة حفظ: احفظ الأبنية من الألفية بأمثلتها (نحو 20 بيتاً).",
+q:"كم بناءً للاسم الثلاثي المجرد؟ وما الاثنان المتروكان؟"},
+{l:1,c:"#264653",t:"أبنية الفعل والأقل من ثلاثة",s:"الفعل المجرد، والحذف، ومنتهى الزيادة",
+m:"للفعل الثلاثي المجرد ثلاثة أبنية: فعل، فعِل، فعُل. وللرباعي بناء واحد: فعلل. ولا يكون الاسم المتمكن ولا الفعل أقل من ثلاثة أحرف، وإلا فقد حذف منه شيء.",
+p:[["الثلاثي","نصر وضرب، سمع وعلم، كرم وحسن."],
+["الرباعي","دحرج وعربد على فعلل."],
+["الحذف","يد أصلها يدي، ودم أصلها دمي. قل أصلها قال، وبع أصلها بيع، والحذف يقابله حذف في الميزان."],
+["منتهى الزيادة","الاسم المجرد خمسة والمزيد سبعة (استغفار). الفعل المجرد أربعة والمزيد ستة (استغفر)."]],
+mp:["أبنية الفعل",["ثلاثي: 3","رباعي: 1","حذف ما دون الثلاثة","منتهى الاسم: 7","منتهى الفعل: 6"]],
+x:"جدول سريع: المجرد (فعل 4 / اسم 5)، المزيد (فعل 6 / اسم 7).",
+q:"ما أصل «قل» وما وزنها؟"},
+{l:1,c:"#8e5ea2",t:"ضوابط معرفة الزائد",s:"المعنى والاشتقاق",
+m:"وتعرف زيادة الحرف في الكلمة: أولاً بأن يكون لها معنى بدونه، نحو قاتل وتباعد واستعطف. فإن لم يكن لها معنى بدونه فليس بزائد، نحو وسوسة. وتعرف أيضاً بأن توجد في المشتق دون المشتق منه.",
+p:[["ليس كل حرف من سألتمونيها زائداً","بمنزلة حروف نأيت: وجودها لا يعني أن الفعل مضارع."],
+["الضابط الأول","احذف الحرف؛ إن بقي المعنى فهو زائد (قاتل ← قتل)."],
+["وسوسة","إن حذفت أي حرف زال المعنى، فكلها أصلية."],
+["الضابط الثاني","وجود الحرف في المشتق دون المشتق منه."],
+["إشكال المثال","سلم وسلامة: صحيح على مذهب الكوفيين، والأولى الاعتذار للمؤلف."]],
+mp:["معرفة الزائد",["حذفه يبقي المعنى","وسوسة: أصلية","المشتق والمشتق منه","البصريون","الكوفيون"]],
+x:"اختبار ذهني: اكتب خمس كلمات، واحذف منها كل حرف من سألتمونيها، ثم انظر هل بقي المعنى؟",
+q:"لماذا كانت كل أحرف «وسوسة» أصلية؟"}
+];
+const $=s=>document.querySelector(s),A=$("#app");
+let done={};try{done=JSON.parse(localStorage.getItem("sarf")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("sarf",JSON.stringify(done))}catch(e){}};
+function prog(){const n=Object.keys(done).length;$("#pg").style.width=n/D.length*100+"%";$("#pt").textContent="أنجزت "+n+" من "+D.length+" أبواب"}
+function home(){let h="";L.forEach((l,i)=>{h+=`<h2 class="lv"><span>${i+1}</span>${l}</h2><div class="grid">`;D.forEach((d,k)=>{if(d.l==i)h+=`<button class="c" style="--c:${d.c}" onclick="location.hash=${k+1}"><div class="n">${k+1}</div>${done[k]?'<span class="done">✅</span>':''}<h3>${d.t}</h3><small>${d.s}</small></button>`});h+="</div>"});A.innerHTML=h;prog()}
+function map(m,c){const[t,b]=m,n=b.length;let s=`<svg viewBox="0 0 400 320" role="img" aria-label="خريطة ذهنية: ${t}">`;b.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,X=200+Math.cos(a)*135,Y=160+Math.sin(a)*105;s+=`<line x1="200" y1="160" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="2.5"/><rect x="${X-52}" y="${Y-17}" width="104" height="34" rx="${i%2?17:6}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2"/><text x="${X}" y="${Y+5}" text-anchor="middle" font-size="12.5">${x}</text>`});return s+`<circle cx="200" cy="160" r="46" fill="${c}"/><text x="200" y="165" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">${t}</text></svg>`}
+let sc={};
+function nz(s){return s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").trim()}
+function qh(k){const Z=(typeof Q!="undefined"&&Q[k])||[];if(!Z.length)return"";return `<h3>📝 اختبر نفسك <span id="sc"></span></h3>`+Z.map((z,i)=>{let b=`<div class="q" id="q${i}"><p><b>${i+1}.</b> ${z[1]}</p>`;
+if(z[0]=="mc")b+=z[2].map((o,j)=>`<button class="o" onclick="pk(${k},${i},${j})">${o}</button>`).join("");
+else if(z[0]=="tf")b+=`<button class="o" onclick="pk(${k},${i},true)">صح</button><button class="o" onclick="pk(${k},${i},false)">خطأ</button>`;
+else b+=`<input id="in${i}" placeholder="اكتب الجواب"> <button class="o" onclick="pk(${k},${i},document.getElementById('in${i}').value)">تحقق</button>`;
+return b+`<div class="fb"></div></div>`}).join("")}
+function pk(k,i,v){const z=Q[k][i],el=$("#q"+i);let ok,ex;if(z[0]=="mc"){ok=v==z[3];ex=z[4]}else if(z[0]=="tf"){ok=v===z[2];ex=z[3]}else{ok=nz(v)==nz(z[2]);ex="الجواب: "+z[2]+". "+z[3]}
+el.querySelector(".fb").textContent=(ok?"✅ أحسنت. ":"❌ حاول مرة أخرى. ")+ex;el.className="q "+(ok?"ok":"no");(sc[k]=sc[k]||{})[i]=ok;$("#sc").textContent="("+Object.values(sc[k]).filter(x=>x).length+"/"+Q[k].length+")"}
+function page(k){const d=D[k];sc={};A.innerHTML=`<div style="--c:${d.c}"><button class="back" onclick="location.hash=''">⬅ كل الأبواب</button>
+<div class="hd"><div class="n">${k+1}</div><div><h2>${d.t}</h2><div>${d.s}</div></div></div>
+<h3>🌳 أولاً: الملخص الشجري</h3>
+<div class="tree"><div class="root">${d.t}</div><ul>${d.p.map((p,i)=>`<li><span class="k">${i+1}</span><b>(${p[0]})</b><div>${p[1]}</div></li>`).join("")}</ul></div>
+<h3>🧠 الخريطة الذهنية</h3>${map(d.mp,d.c)}
+<h3>📖 ثانياً: التفصيل</h3>
+<div class="box matn"><b>المتن</b><br>${d.m}</div>
+${typeof T!="undefined"&&T[k]?`<h3>📜 كلام الشيخ</h3><div class="box full">${T[k]}</div>`:""}
+<div class="box ex"><b>💡 إضافة حديثة</b><br>${d.x}</div>
+${qh(k)}
+<div class="nav"><button class="btn" onclick="mark(${k})">${done[k]?"إلغاء الإنجاز":"✅ أنجزت هذا الباب"}</button>${k<D.length-1?`<button class="btn" onclick="location.hash=${k+2}">الباب التالي ➡</button>`:""}</div></div>`;scrollTo(0,0)}
+function mark(k){done[k]?delete done[k]:done[k]=1;save();page(k);prog()}
+function route(){const n=parseInt(location.hash.slice(1));n>=1&&n<=D.length?(page(n-1),prog()):home()}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
